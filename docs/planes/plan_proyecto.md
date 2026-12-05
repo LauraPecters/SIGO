@@ -1,4 +1,7 @@
 # Plan del proyecto: PMBOK 8, Scrum, cronograma, costos, PSP/TSP, control y estado
+
+> Extraído del informe final del proyecto (capítulos 5 a 8 y 12 a 14). Documento completo: [SIGO_Informe_Final.docx](../SIGO_Informe_Final.docx)
+
 ## 5. PMBOK 8
 
 PMBOK 8 se usa como marco de gobierno del proyecto, no como lista de procesos: sus 6 principios orientan las decisiones y sus 7 dominios de desempeño organizan el trabajo, adaptados (tailoring) a un equipo de dos personas y a un producto de software con requisitos que todavía se refinan.
@@ -312,7 +315,7 @@ Aquí la regla es si la función nueva no entra a la línea base si el proyecto 
 
 ## 14. Estado de la implementación
 
-La aplicación ya está construida en Laravel y publicada en un repositorio de GitHub junto con la documentación del proyecto. De las 21 historias de usuario, 16 están implementadas, 4 de forma parcial y 1 está pendiente; las 16 implementadas suman 82 de los 111 puntos del Backlog (74 %). La tabla se basa en la revisión del código.
+La aplicación ya está construida en Laravel y publicada en un repositorio de GitHub junto con la documentación del proyecto. De las 21 historias de usuario, 17 están implementadas, 3 de forma parcial y 1 está pendiente; las 17 implementadas suman 95 de los 111 puntos del Backlog (86 %). La tabla se basa en la revisión del código.
 
 | **HU** | **Historia**                  | **Estado**   | **Evidencia en el código**                                                                                      |
 |--------|-------------------------------|--------------|-----------------------------------------------------------------------------------------------------------------|
@@ -334,13 +337,13 @@ La aplicación ya está construida en Laravel y publicada en un repositorio de G
 | HU16   | Acta de entrega en PDF        | Implementada | Check-in consolidado y acta con DomPDF                                                                          |
 | HU17   | Historial de procesos         | Implementada | Vista de procesos finalizados                                                                                   |
 | HU18   | Reportes y tiempos            | Implementada | Tablero, cumplimiento por área, eficiencia y exportación                                                        |
-| HU19   | Recomendación con IA          | Parcial      | Kit estándar por cargo desde ingresos anteriores; faltan el modelo predictivo y el plan de formación generativo |
+| HU19   | Recomendación con IA          | Implementada | Kit estándar por cargo (tecnología y dotación) y plan de formación recomendado con porcentaje y motivo (servicio RecomendadorFormacion) |
 | HU20   | Movimientos internos          | Pendiente    | Sin implementar                                                                                                 |
 | HU21   | Confirmación con código       | Parcial      | Confirmación pública con código de verificación y QR; faltan el vencimiento de 15 min y el límite de 3 intentos |
 
 Para que estas historias cumplan la Definition of Done (sección 6.6) y la puerta de calidad de la versión v1.0.0 (sección 10.6), falta:
 
-- Completar HU20 y las partes pendientes de HU06, HU10, HU19 y HU21.
+- Completar HU20 y las partes pendientes de HU06, HU10 y HU21.
 
 - Escribir las pruebas automatizadas de las reglas de negocio; hoy el proyecto solo tiene las pruebas base de autenticación.
 

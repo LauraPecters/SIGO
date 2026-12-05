@@ -43,9 +43,9 @@ SIGO/
 
 ## Estado de la implementación
 
-De las 21 historias de usuario, **16 están implementadas, 4 de forma parcial y 1 está pendiente** (82 de 111 puntos). El detalle está en el capítulo 14 del informe y en el [plan del proyecto](docs/planes/plan_proyecto.md).
+De las 21 historias de usuario, **17 están implementadas, 3 de forma parcial y 1 está pendiente** (95 de 111 puntos). El detalle está en el capítulo 14 del informe y en el [plan del proyecto](docs/planes/plan_proyecto.md).
 
-- **Parciales:** gestión de usuarios (HU06), configuración global (HU10), recomendación con IA (HU19) y confirmación con código (HU21).
+- **Parciales:** gestión de usuarios (HU06), configuración global (HU10) y confirmación con código (HU21).
 - **Pendiente:** movimientos internos (HU20).
 - **Siguiente paso:** pruebas automatizadas de las reglas de negocio e integración continua.
 
@@ -56,6 +56,7 @@ De las 21 historias de usuario, **16 están implementadas, 4 de forma parcial y 
 - Solicitudes automáticas a Tecnología, Dotación, Servicios Generales, Formación y Bienes y Servicios, con fecha límite y estados.
 - Asignación de puesto de trabajo en un plano interactivo.
 - Notificaciones por correo y ruta de formación con el catálogo de 31 cursos.
+- Recomendación con IA predictiva del kit estándar (tecnología y dotación) y del plan de formación, con porcentaje de confianza y motivo, a partir de los ingresos anteriores del cargo y del área.
 - Acta de entrega en PDF y confirmación de recepción por parte del colaborador.
 - Reportes de cumplimiento y tiempos por área.
 

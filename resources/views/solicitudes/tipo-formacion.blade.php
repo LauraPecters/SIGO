@@ -121,7 +121,36 @@
                                     @php
                                         $todosCursos = \App\Models\Curso::activos()->orderBy('nombre')->get();
                                         $cursosAsignados = $solicitude->cursos->pluck('id')->toArray();
+                                        $recomendacion = $solicitude->proceso
+                                            ? app(\App\Services\RecomendadorFormacion::class)->recomendar($solicitude->proceso, $solicitude->id)
+                                            : ['cursos' => collect(), 'ingresos_cargo' => 0, 'ingresos_area' => 0];
+                                        $idsRecomendados = $recomendacion['cursos']->pluck('curso.id')->all();
+                                        $todosCursos = $todosCursos->sortBy(fn ($c) => in_array($c->id, $idsRecomendados) ? array_search($c->id, $idsRecomendados) : 1000)->values();
                                     @endphp
+
+                                    @if(count($idsRecomendados) > 0)
+                                        <div class="mb-4 p-4 rounded-lg border-2" style="border-color: #2E7D32; background: #F1F8F2;">
+                                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                                <p class="font-bold" style="color: #1B365D;">🤖 Recomendación con IA para este cargo</p>
+                                                <button type="button" class="btn-secondary text-sm" onclick="aplicarRecomendacion()">
+                                                    ✨ Aplicar recomendación
+                                                </button>
+                                            </div>
+                                            <p class="text-xs text-gray-600 mb-3">
+                                                Modelo predictivo: historial de {{ $recomendacion['ingresos_cargo'] }} ingreso(s) anterior(es) del mismo cargo y {{ $recomendacion['ingresos_area'] }} del área, reglas de cursos obligatorios y afinidad con el perfil.
+                                                Es una sugerencia: revisa y ajusta antes de asignar.
+                                            </p>
+                                            <ul class="space-y-2">
+                                                @foreach($recomendacion['cursos'] as $rec)
+                                                    <li class="text-sm">
+                                                        <span class="font-semibold" style="color: #1B365D;">{{ $rec->curso->nombre }}</span>
+                                                        <span class="ml-2 px-2 py-0.5 rounded-full text-xs font-bold text-white" style="background: #2E7D32;">{{ $rec->confianza }} %</span>
+                                                        <span class="block text-xs text-gray-600">{{ implode(' · ', $rec->razones) }}</span>
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    @endif
 
                                     @if($todosCursos->count() > 0)
                                         <div class="space-y-2 max-h-96 overflow-y-auto p-4 bg-gray-50 rounded border"
@@ -129,10 +158,15 @@
                                             @foreach($todosCursos as $curso)
                                                 <label class="flex items-start p-3 border rounded bg-white hover:bg-blue-50 cursor-pointer transition">
                                                     <input type="checkbox" name="curso_ids[]" value="{{ $curso->id }}" 
+                                                           data-recomendado="{{ in_array($curso->id, $idsRecomendados) ? '1' : '0' }}"
                                                            class="mt-1 mr-3"
                                                            {{ in_array($curso->id, $cursosAsignados) ? 'checked' : '' }}>
                                                     <div class="flex-1">
-                                                        <div class="font-semibold text-sm" style="color: #1B365D;">{{ $curso->nombre }}</div>
+                                                        <div class="font-semibold text-sm" style="color: #1B365D;">{{ $curso->nombre }}
+                                                            @if(in_array($curso->id, $idsRecomendados))
+                                                                <span class="ml-1 px-2 py-0.5 rounded-full text-xs font-bold text-white" style="background: #2E7D32;">⭐ Recomendado</span>
+                                                            @endif
+                                                        </div>
                                                         <div class="text-xs text-gray-600 mt-1">
                                                             <span>⏱️ {{ $curso->duracion_horas }}h</span>
                                                             <span class="mx-1">|</span>
@@ -209,4 +243,9 @@
 
         </div>
     </div>
+    <script>
+        function aplicarRecomendacion() {
+            document.querySelectorAll('input[name="curso_ids[]"][data-recomendado="1"]').forEach(function (cb) { cb.checked = true; });
+        }
+    </script>
 </x-app-layout>

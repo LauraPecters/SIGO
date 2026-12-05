@@ -1,4 +1,7 @@
 # Plan de gestión de la configuración
+
+> Extraído del informe final del proyecto (capítulo 11). Documento completo: [SIGO_Informe_Final.docx](../SIGO_Informe_Final.docx)
+
 ## 11. Gestión de la configuración (SCM)
 
 Todo artefacto que define lo que SIGO es (requisitos, diseño, código, base de datos, pruebas, configuración y datos de la IA) es un elemento de configuración (SCI) versionado en Git, y ningún cambio llega a main sin solicitud, revisión y pruebas. Así se evitan las fallas del caso SIGIA: cambios directos a main y configuración de base de datos sin versión.
@@ -78,6 +81,7 @@ Proceso: solicitud (CR) en Jira → análisis de impacto (alcance, SCI, tiempo, 
 
 | CR    | Fecha        | Cambio                                                                                                    | Impacto                                                           | Decisión               |
 |-------|--------------|-----------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------|------------------------|
+| CR-04 | 4 dic. 2026  | Implementar el plan de formación de HU19 como recomendador predictivo; la redacción generativa pasa a evolución futura | Sin cambio de puntos; reduce R02 al no depender de un servicio externo en línea | Aprobada por el equipo |
 | CR-03 | 29 nov. 2026 | Completar RNF-11 (correo) y RNF-12 (protección de datos)                                                  | Sin cambio de puntos; 2 pruebas nuevas (CP-11 y revisión de logs) | Aprobada por el equipo |
 | CR-02 | 10 nov. 2026 | Separar la IA en una parte predictiva (kit) y una generativa (plan de formación), como exige el enunciado | HU19 sube a 13 puntos; nuevo riesgo R02                           | Aprobada por el equipo |
 | CR-01 | 29 sep. 2026 | Agregar HU20 (movimientos internos) y HU21 (confirmación con código) para cubrir RF-19 y RF-14            | +10 puntos; Backlog de 19 a 21 historias                          | Aprobada por el equipo |

@@ -1,5 +1,7 @@
 # Diseño y arquitectura de SIGO
 
+> Extraído del informe final del proyecto (capítulo 3). Documento completo: [SIGO_Informe_Final.docx](../SIGO_Informe_Final.docx)
+
 ## 3. El producto: SIGO
 
 SIGO convierte el ingreso de un colaborador en un flujo único con responsables, fechas límite y evidencia de cumplimiento, desde el registro en Talento Humano hasta la firma de recibido del nuevo empleado.
@@ -102,16 +104,16 @@ El navegador solo habla con Laravel; correo, PDF e IA quedan detrás de la capa 
 
 ### 3.8 Componente de inteligencia artificial
 
-El enunciado exige IA generativa o predictiva. SIGO la separa en dos partes, siempre con validación humana:
+El enunciado exige IA generativa o predictiva. SIGO usa IA predictiva en dos partes, siempre con validación humana:
 
 | Parte                  | Tipo       | Qué hace                                                                                                                                               | Quién valida             |
 |------------------------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------|
 | Kit estándar por cargo | Predictiva | Calcula, con los ingresos anteriores del mismo cargo o de cargos similares, los elementos de hardware y software más probables y su nivel de confianza | Jefe inmediato           |
-| Plan de formación      | Generativa | Redacta un borrador de ruta de formación a partir del perfil del cargo y del catálogo de 31 cursos; no inventa cursos fuera del catálogo               | Formación y Capacitación |
+| Plan de formación      | Predictiva | Puntúa los 31 cursos del catálogo con el historial de ingresos del mismo cargo y área, las reglas de cursos obligatorios y la afinidad con el perfil; muestra el porcentaje y el motivo de cada sugerencia | Formación y Capacitación |
 
 Meta propuesta: al menos 70 % de los elementos sugeridos aceptados por el jefe. Las sugerencias son apoyo; nunca se aplican sin aprobación.
 
-Estado actual: la aplicación ya sugiere el kit estándar de tecnología y dotación de cada cargo a partir de los ingresos anteriores y de estadísticas de lo solicitado. El modelo predictivo y el plan de formación generativo están pendientes (capítulo 14).
+Estado actual: las dos partes están implementadas. La aplicación sugiere el kit estándar de tecnología y dotación de cada cargo a partir de los ingresos anteriores, y recomienda el plan de formación con su nivel de confianza (`app/Services/RecomendadorFormacion.php`); el responsable lo aplica con un botón y puede ajustarlo antes de asignar. El modelo mejora con el uso: cada plan asignado se vuelve historial para los ingresos siguientes del mismo cargo. Por decisión del CCB (CR-04), la redacción automática de la ruta con un modelo generativo queda como evolución futura.
 
 ### 3.9 Modelo de información
 
