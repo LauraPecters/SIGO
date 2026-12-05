@@ -40,6 +40,9 @@ SIGO/
 | [Plan de configuración](docs/planes/plan_configuracion.md) | Elementos de configuración, líneas base, ramas, control de cambios y auditorías |
 | [Arquitectura](docs/diseno/arquitectura.md) | Producto, módulos, flujo, arquitectura, IA y modelo entidad-relación |
 | [Estructura del código](docs/diseno/estructura_codigo.md) | Modelos, controladores, rutas y vistas de la aplicación |
+## Demostración
+
+Video de la demostración (Google Drive, acceso con cuenta UTP): https://drive.google.com/file/d/1mdW4CHnM2PvqiMu7_NISqjw2h6vSEU7/view?usp=sharing
 
 ## Estado de la implementación
 
